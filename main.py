@@ -6,7 +6,7 @@ Programa principal: contiene jugar() y controla el menú, los intentos
 Para ejecutar: python main.py
 Requiere Python 3.10+ para utilizar match/case.
 """
-
+from entradas import pedir_entero, pedir_posicion # para poder usar las funciones de entradas.py
 
 MAX_INTENTOS = 15
 
@@ -30,16 +30,16 @@ def jugar():
     # Mantener el menú hasta ganar, perder o elegir salir.
     while True:
         mostrar_menu()
-        opcion = input("Selecciona una opción: ")
+        opcion = pedir_entero("Selecciona una opción (0-2): ", 0, 2)
 
         match opcion:
-            case "1":
+            case 1:
                 print("Has elegido disparar")
 
-            case "2":
+            case 2:
                 print("Has elegido mostrar el tablero")
 
-            case "0":
+            case 0:
                 print("Saliendo del juego...")
                 break # El juego se termina
 
