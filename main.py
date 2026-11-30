@@ -10,7 +10,7 @@ from entradas import pedir_entero, pedir_posicion # para poder usar las funcione
 
 from tablero import (
     FILAS, COLUMNAS, LONGITUD_BARCO,
-    crear_tablero, mostrar_tablero
+    crear_tablero, mostrar_tablero, colocar_barco
 )
 
 MAX_INTENTOS = 15
@@ -29,6 +29,8 @@ def jugar():
     """Controla la partida, el menú y las condiciones de finalización."""
     # 1. Preparar el tablero secreto: '.' = agua y 'B' = barco.
     tablero_real = crear_tablero(".") # de momento sin barco
+    colocar_barco(tablero_real)
+
 
     # 2. Preparar el tablero que verá el jugador: '?' = oculto.
     tablero_visible = crear_tablero("?")
@@ -37,6 +39,8 @@ def jugar():
     print("========= HUNDIR LA FLOTA =========")
     print(f"Tablero de {FILAS} x {COLUMNAS}, un barco de {LONGITUD_BARCO} casillas y {MAX_INTENTOS} intentos.")
     mostrar_tablero(tablero_visible)
+    print (" SE HA COLOCADO EL BARCO")
+    mostrar_tablero(tablero_real)
 
     # Mantener el menú hasta ganar, perder o elegir salir.
     while True:

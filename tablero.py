@@ -54,4 +54,23 @@ def mostrar_tablero(tablero):
         print(f"{numero_fila:>3} |" + "".join(f"{valor:>3}" for valor in fila))
     print()
 
+def colocar_barco(tablero_real):
+    """Sitúa aleatoriamente un barco de 4 casillas consecutivas.
 
+    La posición inicial se limita para que el barco quepa dentro del
+    tablero, tanto si se coloca en horizontal como en vertical.
+    """
+    orientacion = random.choice(("horizontal", "vertical"))
+
+    if orientacion == "horizontal":
+        fila = random.randint(0, FILAS - 1)
+        columna = random.randint(0, COLUMNAS - LONGITUD_BARCO)
+
+        for desplazamiento in range(LONGITUD_BARCO):
+            tablero_real[fila][columna + desplazamiento] = "B"
+    else:
+        fila = random.randint(0, FILAS - LONGITUD_BARCO)
+        columna = random.randint(0, COLUMNAS - 1)
+
+        for desplazamiento in range(LONGITUD_BARCO):
+            tablero_real[fila + desplazamiento][columna] = "B"
