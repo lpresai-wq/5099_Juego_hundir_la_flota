@@ -8,6 +8,11 @@ Requiere Python 3.10+ para utilizar match/case.
 """
 from entradas import pedir_entero, pedir_posicion # para poder usar las funciones de entradas.py
 
+from tablero import (
+    FILAS, COLUMNAS, LONGITUD_BARCO,
+    crear_tablero, mostrar_tablero
+)
+
 MAX_INTENTOS = 15
 
 
@@ -22,10 +27,16 @@ def mostrar_menu():
 
 def jugar():
     """Controla la partida, el menú y las condiciones de finalización."""
+    # 1. Preparar el tablero secreto: '.' = agua y 'B' = barco.
+    tablero_real = crear_tablero(".") # de momento sin barco
 
+    # 2. Preparar el tablero que verá el jugador: '?' = oculto.
+    tablero_visible = crear_tablero("?")
 
 
     print("========= HUNDIR LA FLOTA =========")
+    print(f"Tablero de {FILAS} x {COLUMNAS}, un barco de {LONGITUD_BARCO} casillas y {MAX_INTENTOS} intentos.")
+    mostrar_tablero(tablero_visible)
 
     # Mantener el menú hasta ganar, perder o elegir salir.
     while True:
@@ -38,6 +49,8 @@ def jugar():
 
             case 2:
                 print("Has elegido mostrar el tablero")
+                mostrar_tablero(tablero_visible)
+
 
             case 0:
                 print("Saliendo del juego...")

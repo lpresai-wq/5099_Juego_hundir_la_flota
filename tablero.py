@@ -1,0 +1,57 @@
+"""Funciones que crean, muestran y modifican los tableros del juego.
+
+Se utilizan dos tableros (listas de listas):
+- Real: '.' = agua; 'B' = parte del barco.
+- Visible: '?' = sin descubrir; '.' = agua; 'X' = tocado.
+"""
+
+import random
+
+# Medidas del tablero y longitud del único barco.
+FILAS = 8
+COLUMNAS = 8
+LONGITUD_BARCO = 4
+
+
+def crear_tablero(simbolo="?"):
+    """Devuelve un tablero 8 x 8 rellenado con el carácter indicado.
+
+    Cada fila se crea como una lista independiente. 
+    """
+    # crea una matriz (lista de listas) con tantas filas como indique FILAS 
+    # y tantas columnas como indique COLUMNAS. Todas las posiciones contienen el valor de simbolo.
+    return [[simbolo for _ in range(COLUMNAS)] for _ in range(FILAS)]
+
+# Equivalencia si se hubiera implentado con dos FOR
+""" tablero = []
+
+    # Primer FOR: recorre las filas
+    for f in range(FILAS):
+
+        # Crear una lista vacía para cada fila
+        fila = []
+
+        # Segundo FOR: recorre las columnas
+        for c in range(COLUMNAS):
+
+            # Añadir el símbolo a la fila
+            fila.append(simbolo)
+
+        # Cuando la fila está completa,
+        # añadirla al tablero
+        tablero.append(fila)
+
+    # Devolver la matriz completa
+    return tablero """
+
+
+def mostrar_tablero(tablero):
+    """Muestra una matriz con números de fila y columna del 1 al 8."""
+    print("\n     " + "".join(f"{columna:>3}" for columna in range(1, COLUMNAS + 1)))
+    print("    " + "---" * COLUMNAS)
+
+    for numero_fila, fila in enumerate(tablero, start=1):
+        print(f"{numero_fila:>3} |" + "".join(f"{valor:>3}" for valor in fila))
+    print()
+
+
