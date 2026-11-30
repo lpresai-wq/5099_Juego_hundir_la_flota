@@ -10,7 +10,7 @@ from entradas import pedir_entero, pedir_posicion # para poder usar las funcione
 
 from tablero import (
     FILAS, COLUMNAS, LONGITUD_BARCO,
-    crear_tablero, mostrar_tablero, colocar_barco
+    crear_tablero, mostrar_tablero, colocar_barco, disparar,
 )
 
 MAX_INTENTOS = 15
@@ -40,7 +40,11 @@ def jugar():
     print(f"Tablero de {FILAS} x {COLUMNAS}, un barco de {LONGITUD_BARCO} casillas y {MAX_INTENTOS} intentos.")
     mostrar_tablero(tablero_visible)
     print (" SE HA COLOCADO EL BARCO")
-    mostrar_tablero(tablero_real)
+    # mostrar_tablero(tablero_real)
+    
+    # 3. Inicializar los contadores de disparos nuevos e impactos.
+    intentos = 0
+    impactos = 0
 
     # Mantener el menú hasta ganar, perder o elegir salir.
     while True:
@@ -50,6 +54,38 @@ def jugar():
         match opcion:
             case 1:
                 print("Has elegido disparar")
+                # Pedir una posición de 1 a 8 y traducirla a 0 a 7.
+                fila, columna = pedir_posicion(FILAS, COLUMNAS)
+                resultado = disparar(tablero_real, tablero_visible, fila, columna)
+
+                # Un disparo repetido NO cuenta como intento ni impacto.
+                if resultado == "REPETIDO":
+                    continue
+
+                # Solo los disparos a posiciones nuevas consumen intentos.
+                intentos += 1
+                if resultado == "TOCADO":
+                    impactos += 1
+
+                mostrar_tablero(tablero_visible)
+                print(f"Intentos utilizados: {intentos} / {MAX_INTENTOS}")
+                print(f"Impactos conseguidos: {impactos} / {LONGITUD_BARCO}\n")
+
+                # Comprobar la victoria ANTES de comprobar la derrota.
+                # Así, el cuarto acierto en el intento 15 es una victoria.
+                if impactos == LONGITUD_BARCO:
+                    print("¡ENHORABUENA! ¡HAS HUNDIDO EL BARCO!")
+                    print(f"Intentos utilizados: {intentos}")
+                    mostrar_tablero(tablero_real) # mostrar solución                   
+                    return
+
+                if intentos == MAX_INTENTOS:
+                    print("FIN DE LA PARTIDA")
+                    print(f"Has agotado los {MAX_INTENTOS} intentos.")
+                    print(f"Impactos conseguidos: {impactos} de {LONGITUD_BARCO}.")
+                    print("¡No has conseguido hundir el barco!")
+                    mostrar_tablero(tablero_real)
+                    return
 
             case 2:
                 print("Has elegido mostrar el tablero")

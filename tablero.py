@@ -74,3 +74,24 @@ def colocar_barco(tablero_real):
 
         for desplazamiento in range(LONGITUD_BARCO):
             tablero_real[fila + desplazamiento][columna] = "B"
+
+def disparar(tablero_real, tablero_visible, fila, columna):
+    """Registra un disparo. Recibe índices de Python (0 a 7).
+
+    Devuelve uno de estos textos:
+    - 'REPETIDO': esa casilla ya había sido descubierta; no gasta intento.
+    - 'TOCADO': se ha alcanzado una casilla nueva del barco.
+    - 'AGUA': se ha disparado al agua.
+    """
+    if tablero_visible[fila][columna] != "?":
+        print("Ya has disparado a esa casilla. No se consume ningún intento.")
+        return "REPETIDO"
+
+    if tablero_real[fila][columna] == "B":
+        tablero_visible[fila][columna] = "X"
+        print("¡TOCADO!")
+        return "TOCADO"
+
+    tablero_visible[fila][columna] = "."
+    print("AGUA")
+    return "AGUA"
