@@ -10,7 +10,7 @@ from entradas import pedir_entero, pedir_posicion # para poder usar las funcione
 
 from tablero import (
     FILAS, COLUMNAS, LONGITUD_BARCO,
-    crear_tablero, mostrar_tablero, colocar_barco, disparar,
+    crear_tablero, mostrar_tablero, colocar_barco, dispara
 )
 
 MAX_INTENTOS = 15
